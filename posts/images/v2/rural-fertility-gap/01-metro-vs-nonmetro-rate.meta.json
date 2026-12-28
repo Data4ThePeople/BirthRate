@@ -1,0 +1,11 @@
+{
+  "title": "Metro and nonmetro fertility rates, 1982 to 2024",
+  "caption": "Births per 1,000 women aged 15–44, metro versus non-metro counties. Counties are held on a fixed 2013 classification, so a county does not change groups when a city grows into it.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes",
+  "source_ids": [],
+  "alt": "Line chart of births per 1,000 women aged 15 to 44, 1982 to 2024. The nonmetro line, in orange, falls from 74.2 in 1982 to 61.4 in 1996, climbs back to 71.2 in 2009, then falls to 59.3 in 2024. The metro line, in blue, starts at 66.0, moves above nonmetro in 1987, drops back below it in the 2000s, and ends at 52.7. A dashed line marks 1987, when the lines first cross.",
+  "width": "column",
+  "data_through": "2024",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

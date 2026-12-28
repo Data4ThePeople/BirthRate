@@ -1,0 +1,165 @@
+date,value,series
+1982,83.6,Mining
+1983,77.5,Mining
+1984,74.0,Mining
+1985,72.1,Mining
+1986,68.3,Mining
+1987,65.3,Mining
+1988,65.0,Mining
+1989,66.4,Mining
+1990,67.6,Mining
+1991,66.6,Mining
+1992,66.2,Mining
+1993,64.1,Mining
+1994,61.8,Mining
+1995,61.2,Mining
+1996,59.9,Mining
+1997,60.8,Mining
+1998,61.6,Mining
+1999,63.4,Mining
+2001,62.8,Mining
+2002,63.3,Mining
+2003,64.5,Mining
+2004,66.9,Mining
+2005,66.6,Mining
+2006,68.9,Mining
+2007,72.3,Mining
+2008,72.5,Mining
+2009,71.9,Mining
+2011,68.9,Mining
+2012,68.8,Mining
+2013,70.4,Mining
+2014,70.5,Mining
+2015,70.0,Mining
+2016,69.7,Mining
+2017,66.6,Mining
+2018,65.0,Mining
+2019,63.7,Mining
+2020,63.1,Mining
+2021,60.4,Mining
+2022,59.6,Mining
+2023,59.4,Mining
+2024,57.9,Mining
+1982,83.2,Farming
+1983,80.6,Farming
+1984,77.3,Farming
+1985,75.9,Farming
+1986,72.6,Farming
+1987,70.9,Farming
+1988,71.6,Farming
+1989,71.9,Farming
+1990,73.4,Farming
+1991,71.4,Farming
+1992,71.0,Farming
+1993,68.7,Farming
+1994,66.8,Farming
+1995,65.8,Farming
+1996,65.2,Farming
+1997,65.6,Farming
+1998,66.1,Farming
+1999,67.2,Farming
+2001,67.8,Farming
+2002,66.9,Farming
+2003,68.0,Farming
+2004,70.3,Farming
+2005,71.8,Farming
+2006,73.5,Farming
+2007,76.4,Farming
+2008,76.5,Farming
+2009,78.1,Farming
+2011,73.1,Farming
+2012,73.2,Farming
+2013,73.4,Farming
+2014,74.4,Farming
+2015,74.7,Farming
+2016,75.1,Farming
+2017,74.0,Farming
+2018,73.6,Farming
+2019,72.3,Farming
+2020,71.7,Farming
+2021,69.5,Farming
+2022,69.8,Farming
+2023,68.5,Farming
+2024,67.3,Farming
+1982,71.9,All other non-metro
+1983,69.5,All other non-metro
+1984,68.5,All other non-metro
+1985,67.9,All other non-metro
+1986,65.5,All other non-metro
+1987,64.8,All other non-metro
+1988,65.5,All other non-metro
+1989,66.8,All other non-metro
+1990,67.8,All other non-metro
+1991,66.8,All other non-metro
+1992,66.0,All other non-metro
+1993,64.2,All other non-metro
+1994,62.5,All other non-metro
+1995,61.9,All other non-metro
+1996,61.0,All other non-metro
+1997,61.5,All other non-metro
+1998,62.3,All other non-metro
+1999,63.0,All other non-metro
+2001,64.1,All other non-metro
+2002,63.2,All other non-metro
+2003,63.8,All other non-metro
+2004,65.0,All other non-metro
+2005,65.8,All other non-metro
+2006,67.0,All other non-metro
+2007,70.0,All other non-metro
+2008,69.8,All other non-metro
+2009,70.2,All other non-metro
+2011,65.2,All other non-metro
+2012,65.0,All other non-metro
+2013,65.3,All other non-metro
+2014,65.7,All other non-metro
+2015,66.1,All other non-metro
+2016,66.1,All other non-metro
+2017,64.9,All other non-metro
+2018,64.1,All other non-metro
+2019,62.8,All other non-metro
+2020,62.2,All other non-metro
+2021,60.2,All other non-metro
+2022,60.3,All other non-metro
+2023,59.4,All other non-metro
+2024,58.3,All other non-metro
+1982,66.0,Metro
+1983,64.6,Metro
+1984,64.6,Metro
+1985,65.8,Metro
+1986,65.2,Metro
+1987,65.8,Metro
+1988,67.5,Metro
+1989,69.6,Metro
+1990,71.2,Metro
+1991,70.1,Metro
+1992,69.5,Metro
+1993,67.9,Metro
+1994,66.7,Metro
+1995,65.5,Metro
+1996,64.4,Metro
+1997,64.1,Metro
+1998,63.8,Metro
+1999,64.2,Metro
+2001,65.7,Metro
+2002,65.0,Metro
+2003,65.7,Metro
+2004,66.5,Metro
+2005,66.4,Metro
+2006,67.1,Metro
+2007,68.8,Metro
+2008,68.4,Metro
+2009,67.9,Metro
+2011,63.0,Metro
+2012,62.1,Metro
+2013,61.8,Metro
+2014,61.9,Metro
+2015,62.1,Metro
+2016,61.5,Metro
+2017,59.9,Metro
+2018,58.8,Metro
+2019,57.5,Metro
+2020,57.0,Metro
+2021,54.2,Metro
+2022,55.2,Metro
+2023,54.1,Metro
+2024,52.7,Metro

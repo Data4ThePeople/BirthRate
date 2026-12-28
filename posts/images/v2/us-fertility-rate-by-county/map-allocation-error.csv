@@ -1,0 +1,13 @@
+date,value,series
+1986,173,10-50 births: counties
+1986,17.9,"10-50 births: median absolute error, percent"
+1986,310,50-100 births: counties
+1986,9.0,"50-100 births: median absolute error, percent"
+1986,794,100-250 births: counties
+1986,6.6,"100-250 births: median absolute error, percent"
+1986,690,250-500 births: counties
+1986,4.6,"250-500 births: median absolute error, percent"
+1986,506,"500-1,000 births: counties"
+1986,3.3,"500-1,000 births: median absolute error, percent"
+1986,212,"1,000+ births: counties"
+1986,2.8,"1,000+ births: median absolute error, percent"

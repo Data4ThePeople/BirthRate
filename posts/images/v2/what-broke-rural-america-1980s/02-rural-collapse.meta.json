@@ -1,0 +1,11 @@
+{
+  "title": "The fertility rate in nonmetro counties, 1982 to 2024",
+  "caption": "Births per 1,000 women aged 15–44 in non-metro counties. The shaded years are the ones this post is about.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes",
+  "source_ids": [],
+  "alt": "Line chart of births per 1,000 women aged 15 to 44 in nonmetro counties, 1982 to 2024. The rate falls 17% in the shaded span, from 74.2 in 1982 to 61.4 in 1996. It recovers to 71.2 in 2009, then falls again to 59.3 in 2024.",
+  "width": "column",
+  "data_through": "2024",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

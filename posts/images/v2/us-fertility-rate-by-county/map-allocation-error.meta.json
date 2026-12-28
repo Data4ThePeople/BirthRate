@@ -1,0 +1,11 @@
+{
+  "title": "How far the estimates miss, by size of county",
+  "caption": "Reconstructing 1986 - a year in which every county is named - by the method used for 1989 and 1990, over 2,685 small counties. The error scales with how many births there are to place.",
+  "source": "NCHS natality files",
+  "source_ids": [],
+  "alt": "Table of the median absolute error when 1986 county births are rebuilt with the method used for 1989 and 1990, by births in the county. 10 to 50 births: 17.9% across 173 counties. 50 to 100 births: 9.0% across 310 counties. 100 to 250 births: 6.6% across 794 counties. 250 to 500 births: 4.6% across 690 counties. 500 to 1,000 births: 3.3% across 506 counties. 1,000 or more births: 2.8% across 212 counties.",
+  "width": "column",
+  "data_through": "1986",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

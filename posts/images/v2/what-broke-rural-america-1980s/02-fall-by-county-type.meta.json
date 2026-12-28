@@ -1,0 +1,11 @@
+{
+  "title": "Fall in the fertility rate by type of county, 1982–87",
+  "caption": "Fall in the fertility rate, 1982–87. The top bar is every non-metro county; the bracketed bars break that group out by what its economies ran on in 1975–79. Metro counties sit apart as the comparison.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Economic Research Service county typology",
+  "source_ids": [],
+  "alt": "Bar chart of the fall in the fertility rate, 1982 to 1987. All nonmetro counties fell 11.6%. By type: mining 21.9%, farming 14.8%, persistent poverty 12.3%, government 9.1%, manufacturing 8.6% and retirement destinations 8.3%. Metro counties, shown apart for comparison, fell 0.2%.",
+  "width": "column",
+  "data_through": "1987",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Metro and nonmetro births, adjusted for age",
+  "caption": "Births actually recorded, divided by the births expected from each group's own age mix. 1.00 is the national average for that year.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes",
+  "source_ids": [],
+  "alt": "Line chart of births recorded divided by births expected from each group's ages, 1982 to 2024, where 1.00 is the national average. Nonmetro, in orange, falls from 1.12 in 1982 to 0.98 in 1994, then climbs to 1.14 in 2024. Metro, in blue, stays close to 1.00 and ends at 0.98. The lines cross twice. A dashed line marks the first crossing, 1989.",
+  "width": "column",
+  "data_through": "2024",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

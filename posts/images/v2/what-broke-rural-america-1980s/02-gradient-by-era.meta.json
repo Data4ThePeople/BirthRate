@@ -1,0 +1,11 @@
+{
+  "title": "Change in the fertility rate, big city to remote rural",
+  "caption": "Change in the fertility rate across the nine rural–urban classes, 1982–1994 against 1994–2024. Read down the rows: the first era's bars grow as the counties get more rural, the second era's shrink.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes",
+  "source_ids": [],
+  "alt": "Paired bar chart of the change in the fertility rate for nine county classes, from large metro to remote rural. From 1982 to 1994 (blue), large metro rose 4.4%, small metro fell 8.8%, remote small towns fell 19.5% and remote rural counties fell 22.3%. From 1994 to 2024 (orange), large metro fell 23.2%, small metro 13.2% and remote small towns 3.0%, while remote rural counties rose 4.0%.",
+  "width": "column",
+  "data_through": "2024",
+  "cadence": null,
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

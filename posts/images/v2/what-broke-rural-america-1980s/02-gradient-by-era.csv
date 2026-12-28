@@ -1,0 +1,19 @@
+date,value,series
+1982 to 1994,4.4,Large metro (1M+)
+1982 to 1994,-3.2,Metro 250K-1M
+1982 to 1994,-8.8,Small metro (<250K)
+1982 to 1994,-11.3,"Micropolitan, adjacent"
+1982 to 1994,-14.4,"Micropolitan, remote"
+1982 to 1994,-13.9,"Small town, adjacent"
+1982 to 1994,-19.5,"Small town, remote"
+1982 to 1994,-18.0,"Rural, adjacent"
+1982 to 1994,-22.3,"Rural, remote"
+1994 to 2024,-23.2,Large metro (1M+)
+1994 to 2024,-17.9,Metro 250K-1M
+1994 to 2024,-13.2,Small metro (<250K)
+1994 to 2024,-8.6,"Micropolitan, adjacent"
+1994 to 2024,-13.6,"Micropolitan, remote"
+1994 to 2024,-4.2,"Small town, adjacent"
+1994 to 2024,-3.0,"Small town, remote"
+1994 to 2024,2.2,"Rural, adjacent"
+1994 to 2024,4.0,"Rural, remote"

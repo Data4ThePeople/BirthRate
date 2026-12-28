@@ -1,0 +1,11 @@
+{
+  "title": "Fertility rates in mining, farming and other counties",
+  "caption": "Births per 1,000 women aged 15–44, 1982 to 2024. \"All other non-metro\" is every non-metro county with neither a mining nor a farming flag — 1,208 counties, against 140 mining and 604 farming. Metro counties are shown for comparison.",
+  "source": "NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Economic Research Service county typology",
+  "source_ids": [],
+  "alt": "Line chart of births per 1,000 women aged 15 to 44, 1982 to 2024, for four county groups. Mining (black) and farming (green) start together near 83 and fall together in the 1980s. By 2024 mining is at 57.9, about the same as all other nonmetro counties (light blue) at 58.3, while farming is higher at 67.3. Metro (dashed blue) starts at 66.0 and ends lowest, at 52.7.",
+  "width": "column",
+  "data_through": "2024",
+  "cadence": "yearly",
+  "method_link": "https://github.com/Data4ThePeople/BirthRate"
+}

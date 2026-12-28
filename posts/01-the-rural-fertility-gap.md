@@ -10,8 +10,16 @@ position: 2
 based_on: us-fertility-rate-by-county
 based_on_name: US county fertility rates, 1982-2024
 based_on_description: Annual general fertility rate for 3,098 stable US county units from 1982 to 2024, built from NCHS natality microdata, Census Population Estimates births and SEER county population by age and sex.
-hero: images/01-hero-metro-vs-rural-1680x1080.png
-hero_alt: Line chart of the US fertility rate from 1982 to 2024, split into metropolitan and non-metropolitan counties. Rural fertility starts far above metro, crosses below it in 1987, recovers through the 2000s, then both fall steeply after 2008.
+hero: images/v2/rural-fertility-gap/rural-fertility-gap-hero-1680x1080.png
+hero_alt: Data story: Fertility in metro and rural America. Births per 1,000 women, 1982 to 2024. Line chart of two lines. Nonmetro, in orange, starts well above metro, in blue, crosses below it in 1987, moves back above it in the 2000s, and both fall after 2009.
+prismic_id: apiO3xIAACwAXhN5
+updated: 2026-09-02
+meta_title: The fertility decline is real, recent, and everywhere
+keep_schema: true
+drop_cap: false
+heading_spacer: none
+caption_spacer: none
+dividers: false
 ---
 
 # The fertility decline is real, recent, and everywhere
@@ -21,6 +29,8 @@ It's probably not a surprise that the fertility rate is in structural decline. T
 But the point of consulting the data is to fill in the blanks around the simple narrative that the media feeds us. It's not their fault. They have word limits (we don't — although we're trying harder to rein in our verbosity) and they compete with social media for your attention and the resulting advertising dollars (we don't — no qualifiers needed).
 
 So today we'll analyze the data in [this dashboard](https://data4thepeople.github.io/BirthRate/map.html) to get a more complete understanding of what's going on with the fertility rate.
+
+::: spacer 20px
 
 ## Why fertility rate matters
 
@@ -34,17 +44,22 @@ And then to make matters worse, we keep setting record lows in the fertility rat
 
 So this topic is of critical importance for all of us.
 
+::: spacer 20px
+
 ## Split it metro versus rural
 
 But as shown below, the narrative is not as simple as we are told. Look what happens to the fertility rate trends when you split them metro versus nonmetro and go back to 1982.
 
-![Fertility rate for metropolitan and non-metropolitan counties, 1982 to 2024. Rural fertility starts far above metro, falls below it by 1987, recovers through the 2000s, and both fall together after 2008.](images/01-metro-vs-nonmetro-rate.png)
+#### Metro and nonmetro fertility rates, 1982 to 2024
 
-*Births per 1,000 women aged 15–44, metro versus non-metro counties. Counties are held on a fixed 2013 classification, so a county does not change groups when a city grows into it.*
+![Line chart of births per 1,000 women aged 15 to 44, 1982 to 2024. The nonmetro line, in orange, falls from 74.2 in 1982 to 61.4 in 1996, climbs back to 71.2 in 2009, then falls to 59.3 in 2024. The metro line, in blue, starts at 66.0, moves above nonmetro in 1987, drops back below it in the 2000s, and ends at 52.7. A dashed line marks 1987, when the lines first cross.](images/v2/rural-fertility-gap/01-metro-vs-nonmetro-rate.png)
+*Births per 1,000 women aged 15–44, metro versus non-metro counties. Counties are held on a fixed 2013 classification, so a county does not change groups when a city grows into it. Source: NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes.*
 
 I was not shocked to see metro fertility rates much lower than nonmetro. I was also not shocked to see them both in decline in recent years.
 
 What was new to me were two things.
+
+::: spacer 20px
 
 ## Rural America already had its fertility crisis
 
@@ -54,17 +69,23 @@ I had no idea. And you don't see it in the overall data, because the metro rate 
 
 This topic is so interesting to me that it will be the focus of tomorrow's post.
 
+::: spacer 20px
+
 ## The break starts at the financial crisis
 
 The second thing: this steep falloff in the birth rate is a more recent phenomenon than I thought. There's a clear break in the data at the Great Financial Crisis. Metro fertility tops out in 2007, nonmetro in 2009, and neither has had a good year since. Metro is down 24% from that 2007 high, nonmetro 17% from its 2009 one. Neither has been near its all-time best since the early 1990s.
 
 The decline dates from that shock, and it turns up in every kind of county — though not evenly. Large metro counties are down 24% since 2007; remote rural counties, 9%. Everywhere, but hardest in the biggest cities. That's also fascinating. I did a few checks of the most likely culprits in the data — notably, women's labor force participation rate since 2008 — and there's no obvious cause-and-effect explanation for this dynamic, at least none we can write about in the next few days. But we'll dig deeper and return to this topic when we have something to share.
 
+::: spacer 20px
+
 ## Before drawing conclusions, some sanity checks
 
 There are a few more details to check. Two things could be faking this result: the ages of the women we are counting, and where those women live.
 
 The answer comes back no every time. And in the case of age, correcting for it makes the recent decline look worse, not better.
+
+::: spacer 20px
 
 ### Q1: Is the gap between metro and rural just an age gap?
 
@@ -84,13 +105,16 @@ Divide the actual by the expected, and you get one number:
 
 That number is what the chart below shows. It is a ratio, not a rate, so the scale sits near 1 instead of climbing to 70 like the earlier chart.
 
-![Metro and non-metro fertility after adjusting for the age structure of each area's female population. The two lines still cross twice.](images/01-age-standardized.png)
+#### Metro and nonmetro births, adjusted for age
 
-*Births actually recorded, divided by the births expected from each group's own age mix. 1.00 is the national average for that year.*
+![Line chart of births recorded divided by births expected from each group's ages, 1982 to 2024, where 1.00 is the national average. Nonmetro, in orange, falls from 1.12 in 1982 to 0.98 in 1994, then climbs to 1.14 in 2024. Metro, in blue, stays close to 1.00 and ends at 0.98. The lines cross twice. A dashed line marks the first crossing, 1989.](images/v2/rural-fertility-gap/01-age-standardized.png)
+*Births actually recorded, divided by the births expected from each group's own age mix. 1.00 is the national average for that year. Source: NCHS natality files; Census Bureau Population Estimates; NCI SEER; USDA Rural-Urban Continuum Codes.*
 
 Rural counties finish at 1.14. That means rural America had 14% more babies than its own age mix predicts. Metro finishes at 0.98, a shade below average. The two lines still cross twice, in the same order as before.
 
 So the metro and rural gap is real. It is not one side simply being older.
+
+::: spacer 20px
 
 ### Q2: Is the national decline just women getting older?
 
@@ -102,6 +126,8 @@ It does not. The rate still falls, from 67.1 to 55.8. That is a drop of 17%, aga
 
 And for the drop since 2007, it explains none of it. With the ages held still, the fall since 2007 is 27% rather than 23%. The age mix has been working in our favor these past fifteen years. Take that help away and the collapse looks worse, not better.
 
+::: spacer 20px
+
 ### Q3: Is the national decline just women moving to the cities?
 
 They genuinely did move. Non-metro counties held 16.5% of American women aged 15–44 in 1982, and 12.1% by 2024.
@@ -109,6 +135,8 @@ They genuinely did move. Non-metro counties held 16.5% of American women aged 15
 But that does not answer the question. Knowing women moved does not tell us whether the moving is what pushed the birth rate down. To find that out, we freeze everyone in place. Nobody moves between 1982 and 2024. We let only the birth rates change, and see how much of the decline still happens.
 
 Almost all of it. The national rate really fell 13.8 points. With everyone frozen in place it still falls 13.5 — **97% of the real decline**. Where women lived accounts for the other 0.4.
+
+::: spacer 20px
 
 ## What we're left with
 
