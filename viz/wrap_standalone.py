@@ -55,7 +55,6 @@ def wrap(fragment: str, description: str) -> str:
 
 
 TARGETS = [
-    ("map.html", "Interactive county map of US fertility, 1982-2024."),
     ("fertility.html", "County-level US fertility, 1982-2024: the rural birth-rate "
                        "premium collapsed, inverted, and came back."),
 ]

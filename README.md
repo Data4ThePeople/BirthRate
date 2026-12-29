@@ -11,7 +11,7 @@ divergence visible in other domains also shows up in birth rates.
 | Rural premium over metro, 1982 | **+8.2** |
 | Rural premium, 1994 (the low point) | **−3.7** |
 | Rural premium, 2024 | **+6.6** |
-| Share of the net decline occurring after 2007 | **~96%** |
+| Share of the net decline occurring after 2007 | **all of it** (the rate was higher in 2007 than in 1982) |
 | Share of the decline explained by migration between metro and nonmetro | **≈3%** |
 
 1. **The rural–urban gradient ran in both directions.** In 1982 rural counties had far
@@ -104,7 +104,9 @@ viz/
   project.py        TopoJSON -> Albers USA SVG paths
   build_data.py     compiles the panel + geometry into one JSON payload
   build_page.py     the full analysis page
-  build_map.py      the standalone embeddable map, stripped from the same template
+  map_template.html the embeddable map, in the site's design
+  d4tp_chart.css    the shared chart theme, pasted into the map when it is built
+  build_map.py      builds the embeddable map into viz/dist/map.html
   export_charts.py  each chart as a standalone PNG for the posts
   wrap_standalone.py  wraps a built page as a complete HTML document for hosting
 tests/validate.py   18 end-to-end checks
@@ -119,13 +121,13 @@ PYTHONPATH=src .venv/bin/python src/birthrate/panel.py
 PYTHONPATH=src .venv/bin/python tests/validate.py
 PYTHONPATH=src .venv/bin/python viz/build_data.py
 .venv/bin/python viz/build_page.py      # viz/fertility.html
-.venv/bin/python viz/build_map.py       # viz/map.html
-.venv/bin/python viz/wrap_standalone.py # viz/dist/*.html, for self-hosting
+.venv/bin/python viz/build_map.py       # viz/dist/map.html, a complete page
+.venv/bin/python viz/wrap_standalone.py # viz/dist/fertility.html, for self-hosting
 .venv/bin/python viz/export_charts.py   # posts/images/*.png
 ```
 
-The files in `viz/` are fragments: the artifact platform supplies the doctype and
-`<head>`. **To host them yourself, use `viz/dist/`** — without a doctype the browser
+`viz/fertility.html` is a fragment: the artifact platform supplies the doctype and
+`<head>`. **To host it yourself, use `viz/dist/`** — without a doctype the browser
 falls into quirks mode.
 
 ## Timing versus quantum

@@ -20,7 +20,7 @@ series: The American Fertility Decline
 position: 1
 prismic_id: apcDHRIAAC4AWzTh
 updated: 2026-12-28
-updated_time: 18:26:00-05:00
+updated_time: 19:00:00-05:00
 keep_schema: true
 drop_cap: false
 heading_spacer: none
@@ -36,6 +36,8 @@ This map shows the **birth rate** in every US county, every year from 1982 to 20
 
 ::: spacer 20px
 
+#### The fertility rate in every U.S. county, 1982 to 2024
+
 <iframe src="https://data4thepeople.github.io/BirthRate/map.html" width="100%" height="780" style="border:0" loading="lazy" title="Interactive map of US fertility rate by county, 1982-2024"></iframe>
 
 ::: spacer 30px
@@ -44,7 +46,7 @@ This map shows the **birth rate** in every US county, every year from 1982 to 20
 
 The measure is the **general fertility rate**: live births per 1,000 women aged 15 to 44 living in the county. It already accounts for how many women of childbearing age live in a place, which is what makes a county of 3,000 people comparable with Los Angeles.
 
-Two views are available. **Change since 1982** compares each county with its own 1982-84 baseline, so color means how far that place has moved rather than where it stands - red is decline, blue is increase. **Fertility rate** shows the level instead, on one scale, so counties can be compared with each other.
+Two views are available. **Change since 1982** compares each county with its own 1982-84 baseline, so color means how far that place has moved rather than where it stands - orange is decline, blue is increase. **Fertility rate** shows the level instead, on one scale, so counties can be compared with each other.
 
 Rates are three-year pooled averages. Without that, a county with forty births a year swings wildly on chance alone and the map flickers rather than showing a trend.
 
@@ -52,11 +54,11 @@ Rates are three-year pooled averages. Without that, a county with forty births a
 
 ## Three birth rate trends worth knowing
 
-**The decline is recent.** The national rate went essentially nowhere for twenty-five years - 67.3 in 1982, a peak of 70.8 in 1990, a trough of 63.7 in 1998, back to 69.1 by 2007. Roughly **96% of the net fall has come since 2007**.
+**The decline is recent.** The national rate went essentially nowhere for twenty-five years - 67.3 in 1982, a peak of 70.8 in 1990, a trough of 63.7 in 1998, back to 69.1 by 2007. **All of the net fall has come since 2007**.
 
 **Rural and urban America traded places twice.** In 1982 rural counties had a fertility rate 8.2 points *higher* than metropolitan ones. That gap closed, inverted by 1987, bottomed in 1994, and has since reopened the other way to 6.6 points. Anyone treating "rural" and "urban" as fixed positions is describing a snapshot, not a trend.
 
-**The typical county barely moved.** The median county's fertility rate fell about 9%, while the population-weighted national rate fell over 20%, and **27% of counties are higher now than in the early 1980s**. The decline is concentrated in populous places - which is exactly what a national average cannot show you and a map can.
+**The typical county fell a little less than the nation.** From 1982-84 to 2024, the median county's fertility rate fell about 16%, while the national rate fell about 18%, and **17% of counties are higher now than in the early 1980s**. The decline is somewhat steeper in the biggest counties - which is what a national average cannot show you and a map can.
 
 ::: spacer 20px
 

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. fertility rate by county, 1982 to 2024</title>
+<meta name="description" content="Interactive map of the fertility rate in every U.S. county, 1982 to 2024: births per 1,000 women aged 15 to 44, and the change since 1982 to 1984.">
+<style>
+/* ==== d4tp_chart.css (pasted from ~/.claude/d4tp-process; do not edit here) ==== */
+/*__D4CSS__*/
+/* ==== this map ==== */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  /* Change: dark orange to gray to D4TP blue, the same seven colors as the cover (viz/charts_v2.py) */
+  --c0: #d55e00; --c1: #dc8d4f; --c2: #e2bc9f; --c3: #e9ebee; --c4: #9fbbd8; --c5: #558cc1; --c6: #0b5cab;
+  /* Rate: one hue, light to dark, built from D4TP blue */
+  --r0: #d3e2f1; --r1: #a7c4e1; --r2: #7ba7d1; --r3: #4f89c2; --r4: #2269b2; --r5: #084a8b; --r6: #06305a;
+  --nodata: #ffffff; }
+.d4-play { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; min-width: 84px; padding: 0 12px;
+  border: 1px solid var(--d4-border-strong); border-radius: var(--d4-radius); background: var(--d4-bg);
+  color: var(--d4-text); font: inherit; cursor: pointer; }
+.d4-play svg { width: 12px; height: 12px; fill: currentColor; }
+@media (hover: hover) { .d4-play:hover { border-color: var(--d4-accent-hover); color: var(--d4-accent-hover); } }
+.time { display: flex; flex: 1 1 300px; align-items: center; gap: 12px; min-width: 0; }
+.time input[type=range] { flex: 1 1 auto; min-width: 0; height: 32px; margin: 0; accent-color: var(--d4-accent); cursor: pointer; }
+.yearout { font-size: 22px; font-weight: 700; line-height: 1; }
+@media (pointer: coarse) { .d4-play, .time input[type=range] { min-height: 44px; } }
+
+.key { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px; }
+.ramp { width: 100%; max-width: 392px; }
+.ramp .cap { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.ramp .sws { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ramp .sws i { height: 12px; }
+.ramp .tks { position: relative; height: 18px; margin-top: 2px; }
+.ramp .tks span { position: absolute; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: var(--d4-text-muted); }
+.yearnote { font-size: 13px; color: var(--d4-text-muted); }
+
+.state { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; font-size: 15px; }
+.state[hidden] { display: none; }
+.state span { color: var(--d4-text-muted); }
+.state span b { color: var(--d4-text); }
+
+.chartbox { position: relative; }
+svg.chart { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.county { stroke: #fff; stroke-width: .3; vector-effect: non-scaling-stroke; }
+.county.dim { opacity: .15; pointer-events: none; }
+#outline { fill: none; stroke: var(--d4-text); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+#states { fill: none; stroke: var(--d4-text-muted); stroke-width: .7; vector-effect: non-scaling-stroke; pointer-events: none; }
+#hatch { pointer-events: none; }
+.hatchline { stroke: var(--d4-text); stroke-width: .3; }
+.d4-tooltip .row { display: flex; align-items: baseline; gap: 8px; margin: 1px 0; }
+.d4-tooltip .val { font-weight: 700; }
+.d4-tooltip .who { font-size: 13px; color: var(--d4-text-muted); }
+.d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
+.d4-footer .links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+
+/* Standalone page only: title, caption, table */
+.page-only { display: none; }
+html:not(.embed) .page-only { display: block; }
+.caption { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--d4-text-muted); }
+.tblwrap { max-height: 420px; overflow: auto; border: 1px solid var(--d4-grid); }
+
+/* Inside the article frame: fill the frame height, never scroll */
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed .wrap { height: 100%; max-width: none; gap: 8px; }   /* padding comes from d4tp_chart.css */
+html.embed .chartbox { flex: 1 1 auto; min-height: 0; }
+html.embed svg.chart { height: 100%; }
+@container (max-width: 599px) {
+  .wrap { padding: 16px; }
+  .time { flex-basis: 100%; }
+  .d4-seg label { padding: 0 9px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap d4-viz" id="wrap">
+  <header class="page-only">
+    <p class="d4-kicker">U.S. fertility rate by county, 1982 to 2024</p>
+    <p class="caption">Births per 1,000 women aged 15 to 44, three-year average.</p>
+  </header>
+
+  <div class="d4-controls">
+    <div class="d4-seg" role="radiogroup" aria-label="What the map shows">
+      <label><input type="radio" name="view" value="chg" checked>Change since 1982–84</label>
+      <label><input type="radio" name="view" value="lvl">Fertility rate</label>
+    </div>
+    <select class="d4-menu" id="statesel" aria-label="Zoom to a state"><option value="">All states</option></select>
+    <div class="time">
+      <button class="d4-play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-icon" d="M3 1.5v13l11-6.5z"/></svg><span id="play-word">Play</span></button>
+      <input type="range" id="year" min="0" max="0" step="1" aria-label="Year">
+      <span class="yearout" id="yearout"></span>
+    </div>
+  </div>
+
+  <div class="key">
+    <div class="ramp">
+      <div class="cap" id="legend-cap"></div>
+      <div class="sws" id="legend-sw" aria-hidden="true"></div>
+      <div class="tks" id="legend-tk"></div>
+    </div>
+    <span class="yearnote" id="yearnote"></span>
+  </div>
+
+  <div class="state" id="statebar" hidden></div>
+
+  <div class="chartbox" id="mapbox">
+    <svg class="chart" id="usmap" viewBox="25 54 847 501" role="img" tabindex="0" aria-labelledby="chart-desc">
+      <defs>
+        <!-- The median county is about 8 units across, so the tile has to be well under that. -->
+        <pattern id="anomaly" width="1.7" height="1.7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0.85" y1="0" x2="0.85" y2="1.7" class="hatchline"></line>
+        </pattern>
+      </defs>
+      <g id="counties"></g>
+      <path id="hatch" fill="url(#anomaly)"></path>
+      <path id="states"></path>
+      <path id="outline"></path>
+    </svg>
+    <p id="chart-desc" hidden></p>
+    <div class="d4-tooltip" id="tip" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="d4-footer" id="footer">
+    <span>Built by <b>Data 4 The People</b>. Sources: Census Bureau, NCHS, SEER. <span id="through"></span></span>
+    <span class="links">
+      <button class="d4-disclose" id="notes-btn" aria-expanded="false" aria-controls="notes">Notes and disclaimers</button>
+      <a href="https://github.com/Data4ThePeople/BirthRate#readme" target="_blank" rel="noopener">How we built this</a>
+    </span>
+  </p>
+
+  <div class="d4-notes" id="notes" hidden>
+    <p><strong>What the number means.</strong> The fertility rate is births per 1,000 women aged 15 to 44
+    living in the county. Each year is a three-year average, which keeps small counties from swinging on a
+    handful of births. "Change" compares a county with its own rate in 1982 to 1984.</p>
+    <p><strong>Years that are partly estimated.</strong> In 1989 and 1990 the public files name only counties
+    of 100,000 people or more, so births in smaller counties are modeled from their state's total. The 1988
+    and 1991 averages include those years. 2024 is provisional and will change when it is revised.</p>
+    <p><strong>Missing years.</strong> No published county file covers 2000 or 2010, so the map skips them.</p>
+    <p><strong>Striped counties.</strong> <span id="anom"></span></p>
+    <p><strong>Counties that changed.</strong> The map uses 3,098 county units that stay the same in every
+    year. Alaska, Connecticut and Hawaii are each shown as one statewide unit, and Broomfield, Colorado, is
+    combined with the four counties it was created from.</p>
+    <p><strong>Sources in detail.</strong> Births: NCHS natality microdata for 1982 to 1990 and Census
+    Population Estimates for 1991 to 2024. Women aged 15 to 44: SEER county population.</p>
+    <p>With the map selected, the left and right arrow keys move from county to county.</p>
+  </div>
+
+  <div class="page-only">
+    <details id="tbl">
+      <summary>Show the state numbers as a table</summary>
+      <div class="tblwrap"><table id="table"></table></div>
+    </details>
+  </div>
+</div>
+
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+(function () {
+  'use strict';
+  const framed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (framed) document.documentElement.classList.add('embed');
+  const $ = id => document.getElementById(id);
+  const D = JSON.parse($('payload').textContent);
+  const YEARS = D.years, NY = YEARS.length, NU = D.units.length;
+  const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+
+  // Six breaks make seven colors; the middle color of "change" is within 5% of no change.
+  const VIEWS = {
+    chg: { rows: D.chg, breaks: [-25, -15, -5, 5, 15, 25], color: 'c', cap: 'Change in fertility rate since 1982–84',
+           tick: k => (k < 0 ? '−' : '+') + Math.abs(k) + '%' },
+    lvl: { rows: D.gfr, breaks: [46, 52, 58, 64, 70, 78], color: 'r', cap: 'Births per 1,000 women aged 15 to 44', tick: k => String(k) }
+  };
+  const binOf = (v, br) => { if (v == null || Number.isNaN(v)) return -1; let i = 0; while (i < br.length && v >= br[i]) i++; return i; };
+  for (const k in VIEWS) VIEWS[k].bins = VIEWS[k].rows.map(r => Int8Array.from(r, v => binOf(v, VIEWS[k].breaks)));
+
+  /* ---- the map ---- */
+  const svg = $('usmap'), box = $('mapbox'), tip = $('tip'), hatch = $('hatch'), outline = $('outline');
+  const paths = [], pathUnit = [], pathState = [], unitGeo = [], unitState = [];
+  const frag = document.createDocumentFragment();
+  for (const fips in D.geo) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'), u = D.geoUnit[fips];
+    p.setAttribute('d', D.geo[fips]); p.setAttribute('class', 'county'); p.dataset.u = u;
+    frag.appendChild(p); paths.push(p); pathUnit.push(u); pathState.push(fips.slice(0, 2));
+    unitGeo[u] = (unitGeo[u] || '') + D.geo[fips]; unitState[u] = fips.slice(0, 2);
+  }
+  $('counties').appendChild(frag);
+  $('states').setAttribute('d', Object.values(D.states).join(''));
+
+  // Counts the years on either side do not support are striped, not dropped.
+  const striped = YEARS.map(() => new Set());
+  for (const [u, y] of D.flagged) striped[y].add(u);
+  $('anom').textContent = `Diagonal lines mark a birth count that the years on either side do not support. There are ${D.flagged.length} of them ` +
+    `in ${(NU * NY).toLocaleString('en-US')} county-years. They are kept as published.`;
+
+  let view = 'chg', yi = NY - 1, state = '', unit = -1;
+  const drawn = new Array(paths.length).fill('');
+  function paint() {
+    const V = VIEWS[view], bins = V.bins[yi];
+    for (let i = 0; i < paths.length; i++) {
+      const b = bins[pathUnit[i]], c = b < 0 ? 'var(--nodata)' : `var(--${V.color}${b})`;
+      if (drawn[i] !== c) paths[i].style.fill = drawn[i] = c;
+    }
+    hatch.setAttribute('d', [...striped[yi]].filter(u => !state || unitState[u] === state).map(u => unitGeo[u] || '').join(''));
+  }
+  function caveat(y) {
+    if (D.allocatedYears.includes(y)) return `${y}: partly modeled`;
+    if (D.provisionalYears.includes(y)) return `${y}: provisional`;
+    if (D.pooledWithModeled.includes(y)) return `${y}: average includes modeled years`;
+    return '';
+  }
+
+  function legend() {
+    const V = VIEWS[view];
+    $('legend-cap').textContent = V.cap;
+    $('legend-sw').replaceChildren(...Array.from({ length: 7 }, (_, i) => { const s = document.createElement('i'); s.style.background = `var(--${V.color}${i})`; return s; }));
+    $('legend-tk').replaceChildren(...V.breaks.map((k, i) => { const s = document.createElement('span'); s.textContent = V.tick(k); s.style.left = (i + 1) / 7 * 100 + '%'; return s; }));
+  }
+
+  function describe() {
+    const c = D.chg[NY - 1], n = c.length, up = c.filter(v => v >= 5).length, down = c.filter(v => v < -5).length;
+    const y = YEARS[yi], what = view === 'chg' ? `the change in fertility rate from 1982–84 to ${y}` : `the fertility rate in ${y}`;
+    $('chart-desc').textContent = `Map of ${state ? D.stateMeta[state].name : 'U.S.'} counties shaded by ${what}. ` +
+      `By ${YEARS[NY - 1]}, the rate was down more than 5% in ${down.toLocaleString('en-US')} of ${n.toLocaleString('en-US')} county units and up 5% or more in ${up.toLocaleString('en-US')}. ` +
+      'Arrow keys move from county to county.';
+  }
+
+  /* ---- state ---- */
+  const sel = $('statesel');
+  const metas = Object.entries(D.stateMeta).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  for (const [code, m] of metas) { const o = document.createElement('option'); o.value = code; o.textContent = m.name; sel.appendChild(o); }
+  function stateLine() {
+    const bar = $('statebar'); bar.hidden = !state; if (!state) return;
+    const m = D.stateMeta[state], now = m.gfr[yi];
+    bar.innerHTML = `<strong>${m.name}</strong><span>1982–84 <b>${m.baseline.toFixed(1)}</b></span>` +
+      `<span>${YEARS[yi]} <b>${now.toFixed(1)}</b></span><span>Change <b>${signed((now / m.baseline - 1) * 100)}</b></span>` +
+      `<span>County units <b>${m.units}</b></span>`;
+  }
+  function setState(code) {
+    state = D.stateMeta[code] ? code : ''; sel.value = state; hide();
+    let vb = '25 54 847 501';
+    if (state) {
+      const [x0, y0, x1, y1] = D.stateMeta[state].box, pad = Math.max(x1 - x0, y1 - y0) * 0.06 + 4;
+      vb = [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2].map(v => v.toFixed(1)).join(' ');
+    }
+    svg.setAttribute('viewBox', vb);
+    paths.forEach((p, i) => p.classList.toggle('dim', !!state && pathState[i] !== state));
+    paint(); stateLine(); describe();
+  }
+
+  /* ---- year ---- */
+  const slider = $('year'); slider.max = NY - 1;
+  function setYear(i) {
+    yi = Math.max(0, Math.min(NY - 1, i));
+    slider.value = yi; slider.setAttribute('aria-valuetext', String(YEARS[yi]));
+    $('yearout').textContent = YEARS[yi];
+    $('yearnote').textContent = caveat(YEARS[yi]);
+    paint(); stateLine(); describe();
+    if (unit >= 0) fillTip();
+  }
+
+  /* ---- readout ---- */
+  function fillTip() {
+    const g = D.gfr[yi][unit], c = D.chg[yi][unit], b = D.births[yi][unit];
+    const row = (v, w) => `<div class="row"><span class="val">${v}</span><span class="who">${w}</span></div>`;
+    tip.innerHTML = `<b>${D.names[D.units[unit]] || D.units[unit]}, ${YEARS[yi]}</b>` +
+      row(g == null ? 'No data' : g.toFixed(1), 'births per 1,000 women 15–44') +
+      row(c == null ? 'No data' : signed(c), 'since 1982–84') +
+      row(b == null ? 'No data' : b.toLocaleString('en-US'), 'births') +
+      (striped[yi].has(unit) ? '<div class="d4-note">The years on either side do not support this count.</div>' : '') +
+      (caveat(YEARS[yi]) ? `<div class="d4-note">${caveat(YEARS[yi])}</div>` : '');
+  }
+  function show(u, px, py) {
+    if (u !== unit) { unit = u; outline.setAttribute('d', unitGeo[u] || ''); fillTip(); }
+    tip.classList.add('on');
+    const W = box.clientWidth, H = box.clientHeight, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = px + 16; if (x + w > W - 2) x = px - w - 16;
+    let y = py + 16; if (y + h > H - 2) y = py - h - 16;
+    tip.style.left = Math.max(2, Math.min(x, W - w - 2)) + 'px';
+    tip.style.top = Math.max(2, Math.min(y, H - h - 2)) + 'px';
+  }
+  function hide() { unit = -1; outline.setAttribute('d', ''); tip.classList.remove('on'); }
+  function point(e) {
+    const hit = e.target.closest && e.target.closest('.county');
+    if (!hit) { hide(); return; }
+    const r = box.getBoundingClientRect(); show(+hit.dataset.u, e.clientX - r.left, e.clientY - r.top);
+  }
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') point(e); });
+  svg.addEventListener('pointerdown', point);
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', e => { if (!svg.contains(e.target)) hide(); });
+  svg.addEventListener('blur', hide);
+  svg.addEventListener('keydown', e => {
+    const list = D.units.map((_, u) => u).filter(u => unitGeo[u] && (!state || unitState[u] === state));
+    let k = list.indexOf(unit);
+    if (e.key === 'ArrowRight') k = Math.min(list.length - 1, k + 1);
+    else if (e.key === 'ArrowLeft') k = k < 0 ? list.length - 1 : Math.max(0, k - 1);
+    else if (e.key === 'Home') k = 0;
+    else if (e.key === 'End') k = list.length - 1;
+    else if (e.key === 'Escape') { hide(); return; }
+    else return;
+    e.preventDefault();
+    const c = paths[pathUnit.indexOf(list[k])].getBoundingClientRect(), r = box.getBoundingClientRect();
+    show(list[k], c.left + c.width / 2 - r.left, c.top + c.height / 2 - r.top);
+  });
+
+  /* ---- play ---- */
+  let timer = null;
+  function play(on) {
+    clearInterval(timer); timer = null;
+    if (on) {
+      if (yi >= NY - 1) setYear(0);
+      timer = setInterval(() => { if (yi >= NY - 1) play(false); else setYear(yi + 1); }, 430);
+    }
+    $('play-word').textContent = on ? 'Pause' : 'Play';
+    $('play-icon').setAttribute('d', on ? 'M3 1.5h4v13H3zM9 1.5h4v13H9z' : 'M3 1.5v13l11-6.5z');
+  }
+  $('play').addEventListener('click', () => play(timer === null));
+  slider.addEventListener('input', () => { play(false); setYear(+slider.value); });
+  sel.addEventListener('change', () => setState(sel.value));
+  const radios = [...document.getElementsByName('view')];
+  function setView(v) { view = v; radios.forEach(r => { r.checked = r.value === v; }); legend(); paint(); describe(); }
+  radios.forEach(r => r.addEventListener('change', () => setView(r.value)));
+
+  /* ---- notes: closed by default; in the frame they open over the map ---- */
+  const btn = $('notes-btn'), notes = $('notes');
+  function setNotes(open) {
+    btn.setAttribute('aria-expanded', String(open)); notes.hidden = !open;
+    if (open && framed) {
+      notes.style.setProperty('--d4-notes-bottom', Math.ceil($('wrap').getBoundingClientRect().bottom - $('footer').getBoundingClientRect().top + 4) + 'px');
+      notes.scrollTop = 0;
+    }
+  }
+  btn.addEventListener('click', () => setNotes(notes.hidden));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !notes.hidden) { setNotes(false); btn.focus(); } });
+
+  /* ---- table, on the map's own page ---- */
+  if (!framed) {
+    const last = NY - 1, tr = (tag, cells) => '<tr>' + cells.map(c => `<${tag}>${c}</${tag}>`).join('') + '</tr>';
+    $('table').innerHTML = '<thead>' + tr('th', ['State', 'Rate, 1982–84', `Rate, ${YEARS[last]}`, 'Change']) + '</thead><tbody>' +
+      metas.map(([, m]) => tr('td', [m.name, m.baseline.toFixed(1), m.gfr[last].toFixed(1), signed((m.gfr[last] / m.baseline - 1) * 100)])).join('') + '</tbody>';
+  }
+
+  $('through').textContent = `Data through ${YEARS[NY - 1]}.`;
+  // A link can open one view: ?view=rate, ?state=TX (or the state's number), ?year=1994
+  const q = new URLSearchParams(location.search);
+  legend(); setYear(NY - 1);
+  if (q.get('view') === 'rate') setView('lvl');
+  if (YEARS.includes(+q.get('year'))) setYear(YEARS.indexOf(+q.get('year')));
+  const want = (q.get('state') || '').toUpperCase();
+  if (want) {
+    const u = D.units.findIndex(f => (D.names[f] || '').endsWith(', ' + want));
+    setState(D.stateMeta[want] ? want : u >= 0 ? unitState[u] : '');
+  }
+})();
+</script>
+</body>
+</html>
