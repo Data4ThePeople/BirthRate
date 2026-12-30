@@ -17,8 +17,8 @@ updated: 2026-09-02
 meta_title: The fertility decline is real, recent, and everywhere
 keep_schema: true
 drop_cap: false
-heading_spacer: none
-caption_spacer: none
+heading_spacer: 20px
+caption_spacer: 20px
 dividers: false
 ---
 
@@ -34,6 +34,8 @@ So today we'll analyze the data in [this dashboard](https://data4thepeople.githu
 
 ## Why fertility rate matters
 
+::: spacer 5px
+
 Fertility rate is essential, if we care about the future of this country. No matter what you are told, people are at the heart of this economy and society. We can't out-smart needing people for this country to thrive.
 
 And why would we want to? Isn't the purpose of a functioning society to provide the structure for its people to be better off than if we were all just on our own — picking berries, bartering, and so on?
@@ -47,6 +49,8 @@ So this topic is of critical importance for all of us.
 ::: spacer 20px
 
 ## Split it metro versus rural
+
+::: spacer 5px
 
 But as shown below, the narrative is not as simple as we are told. Look what happens to the fertility rate trends when you split them metro versus nonmetro and go back to 1982.
 
@@ -63,6 +67,8 @@ What was new to me were two things.
 
 ## Rural America already had its fertility crisis
 
+::: spacer 5px
+
 Nonmetro America has already been through a fertility crisis in this period — declining from **74.2 in 1982 to a trough of 61.4 in 1996**, a fall of 17%, before rebounding all the way back to 71.2 by 2009.
 
 I had no idea. And you don't see it in the overall data, because the metro rate spent those same years going nowhere in particular — up about 10% from 1984 to 1990, then giving all of it back by 1996, ending the stretch 2% below where it started. The national rate is a weighted average, and in 1982 five in six women aged 15–44 lived in metro counties. Flat on the side holding most of the women, and a 17% collapse on the side that isn't, come out to a national decline of 5%. A rural crisis showed up in the headline number as a wobble.
@@ -73,6 +79,8 @@ This topic is so interesting to me that it will be the focus of tomorrow's post.
 
 ## The break starts at the financial crisis
 
+::: spacer 5px
+
 The second thing: this steep falloff in the birth rate is a more recent phenomenon than I thought. There's a clear break in the data at the Great Financial Crisis. Metro fertility tops out in 2007, nonmetro in 2009, and neither has had a good year since. Metro is down 24% from that 2007 high, nonmetro 17% from its 2009 one. Neither has been near its all-time best since the early 1990s.
 
 The decline dates from that shock, and it turns up in every kind of county — though not evenly. Large metro counties are down 24% since 2007; remote rural counties, 9%. Everywhere, but hardest in the biggest cities. That's also fascinating. I did a few checks of the most likely culprits in the data — notably, women's labor force participation rate since 2008 — and there's no obvious cause-and-effect explanation for this dynamic, at least none we can write about in the next few days. But we'll dig deeper and return to this topic when we have something to share.
@@ -80,6 +88,8 @@ The decline dates from that shock, and it turns up in every kind of county — t
 ::: spacer 20px
 
 ## Before drawing conclusions, some sanity checks
+
+::: spacer 5px
 
 There are a few more details to check. Two things could be faking this result: the ages of the women we are counting, and where those women live.
 
@@ -139,6 +149,8 @@ Almost all of it. The national rate really fell 13.8 points. With everyone froze
 ::: spacer 20px
 
 ## What we're left with
+
+::: spacer 5px
 
 A real finding. Women are having fewer babies just about everywhere in this country — in 84% of counties, and in every one of the nine county types from big-city to remote rural.
 

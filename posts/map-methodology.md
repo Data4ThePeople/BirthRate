@@ -23,8 +23,8 @@ updated: 2026-12-28
 updated_time: 19:00:00-05:00
 keep_schema: true
 drop_cap: false
-heading_spacer: none
-caption_spacer: none
+heading_spacer: 20px
+caption_spacer: 20px
 dividers: false
 ---
 
@@ -44,6 +44,8 @@ This map shows the **birth rate** in every US county, every year from 1982 to 20
 
 ## What the map shows
 
+::: spacer 5px
+
 The measure is the **general fertility rate**: live births per 1,000 women aged 15 to 44 living in the county. It already accounts for how many women of childbearing age live in a place, which is what makes a county of 3,000 people comparable with Los Angeles.
 
 Two views are available. **Change since 1982** compares each county with its own 1982-84 baseline, so color means how far that place has moved rather than where it stands - orange is decline, blue is increase. **Fertility rate** shows the level instead, on one scale, so counties can be compared with each other.
@@ -53,6 +55,8 @@ Rates are three-year pooled averages. Without that, a county with forty births a
 ::: spacer 20px
 
 ## Three birth rate trends worth knowing
+
+::: spacer 5px
 
 **The decline is recent.** The national rate went essentially nowhere for twenty-five years - 67.3 in 1982, a peak of 70.8 in 1990, a trough of 63.7 in 1998, back to 69.1 by 2007. **All of the net fall has come since 2007**.
 
@@ -98,6 +102,8 @@ Births come from NCHS natality microdata for 1982-1990 and Census Population Est
 
 ## The problem this map had to solve
 
+::: spacer 5px
+
 Public US birth data has a hard geographic floor. NCHS removes all geography from natality microdata after 2004, and CDC WONDER - the standard public interface to vital statistics - identifies only counties with 100,000 people or more, pooling everything smaller into an unnamed remainder for each state.
 
 Built the obvious way, a county fertility map leaves roughly 2,500 of 3,100 counties blank. That is most of rural America, and it makes the map useless for exactly the questions people want to ask of it.
@@ -105,6 +111,8 @@ Built the obvious way, a county fertility map leaves roughly 2,500 of 3,100 coun
 ::: spacer 20px
 
 ## Two sources, spliced
+
+::: spacer 5px
 
 **1982-1990 - NCHS natality microdata.** Before 1989 the public natality files named the county of residence on every birth record. These are the raw records, one row per birth. With the pre-1985 record weight applied and foreign residents excluded as NCHS does, every year reproduces its published national birth total exactly.
 
@@ -118,6 +126,8 @@ Where both birth sources overlap - 1995, 1998 and 2001, the years where each nam
 
 ## Geography held constant
 
+::: spacer 5px
+
 Counties change. Broomfield County, Colorado was created in 2001 out of four others; Dade County became Miami-Dade in 1997; Connecticut replaced its counties with planning regions; Alaska reorganizes boroughs continually.
 
 A map that ignores this shows boundary changes as fertility changes. So every county is mapped to a **stable analysis unit**, identical in all 43 years - 3,098 of them. Alaska, Connecticut and Hawaii are held as single statewide units, and Broomfield is merged with the four counties it came from, because the sources cannot be reconciled below that level. The same set of units appears in every year of the series.
@@ -125,6 +135,8 @@ A map that ignores this shows boundary changes as fertility changes. So every co
 ::: spacer 20px
 
 ## Where numbers are estimated
+
+::: spacer 5px
 
 Two places, both flagged in the underlying data.
 
@@ -149,6 +161,8 @@ A further 59 county-years - 0.05% of the panel - are flagged as isolated anomali
 
 ## Comparing these rates with published ones
 
+::: spacer 5px
+
 The rates here are built on SEER's *intercensal* county populations, which were revised after each decennial census. Rates published during the 1990s used postcensal estimates made before the 2000 census revealed how far they had drifted: for 1999 the contemporaneous denominator was about 2.3% below the revised one. So this series reads roughly 2 to 3% lower than a 1990s publication for the same year, and the gap is the denominator revision rather than a disagreement about births.
 
 Against current publications the two line up closely. For 2023, NCHS puts the lowest state at 42.1 (Vermont) and the highest at 65.6 (South Dakota); this panel gives 42.3 and 65.6, and names the same two states. Across twelve states in 2024 the median difference from the NCHS figures is 0.7%, the largest 2.1%, with the residual mostly the July-June estimate year. In the microdata era the national rate matches the published one to the decimal in every year from 1985 to 1990.
@@ -156,6 +170,8 @@ Against current publications the two line up closely. For 2023, NCHS puts the lo
 ::: spacer 20px
 
 ## What this measure does not capture
+
+::: spacer 5px
 
 The general fertility rate accounts for how many women of childbearing age live in a county, but not their **age distribution within** 15 to 44 - a county whose women skew older posts a lower rate with identical behavior.
 
@@ -166,6 +182,8 @@ It is also a **period** measure. It counts births in a calendar year, so it cann
 ::: spacer 20px
 
 ## The code behind this map
+
+::: spacer 5px
 
 Everything used to build this - the data pipeline, the validation suite, the map itself - is open and on GitHub:
 
@@ -182,6 +200,8 @@ If you find a mistake, [open an issue](https://github.com/Data4ThePeople/BirthRa
 ::: spacer 20px
 
 ## Sources
+
+::: spacer 5px
 
 - US Census Bureau, Population Estimates Program - county components of change, vintages 1999, 2009, 2020 and 2024
 - NCHS natality detail files, 1982-1990, via the National Bureau of Economic Research

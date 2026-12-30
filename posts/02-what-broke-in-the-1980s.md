@@ -17,8 +17,8 @@ updated: 2026-09-03
 meta_title: The collapse of the fertility rate in rural America in the 1980s
 keep_schema: true
 drop_cap: false
-heading_spacer: none
-caption_spacer: none
+heading_spacer: 20px
+caption_spacer: 20px
 dividers: false
 ---
 
@@ -36,6 +36,8 @@ Yesterday we split the fertility rate into metro and non-metro. One thing that s
 
 ## The setup: a debt-fueled boom
 
+::: spacer 5px
+
 In 1972 the Soviet Union quietly bought about a quarter of the American wheat crop. It became known as the Great Grain Robbery. Prices spiked, and what followed was American farming's best decade since the First World War.
 
 Nixon's agriculture secretary, Earl Butz, told farmers to plant "fencerow to fencerow." He told them to "get big or get out." He also tore down much of the New Deal system that had paid them to leave land idle. Farm exports climbed from about $8 billion in 1972 to $44 billion by 1981. Farmland values roughly tripled. Iowa cropland went from a few hundred dollars an acre to over $2,000.
@@ -47,6 +49,8 @@ The detail that mattered later: farmers borrowed **against the inflated land val
 ::: spacer 20px
 
 ## The trigger
+
+::: spacer 5px
 
 Three shocks landed almost together.
 
@@ -63,6 +67,8 @@ Hundreds of thousands of farms disappeared. Hundreds of rural banks failed. The 
 ::: spacer 20px
 
 ## History comes to life in the data
+
+::: spacer 5px
 
 That is the history. Does it show up in the data?
 
@@ -102,6 +108,8 @@ Mining and farming counties start the series together, at 83 and 84, and fall to
 
 ## The pattern that flipped in 1994
 
+::: spacer 5px
+
 There is a second way to see it. Rank counties along the USDA's rural–urban scale, from big city to remote countryside. Each era produces a clean staircase. The two staircases run in opposite directions, and they are almost the same size.
 
 #### Change in the fertility rate, big city to remote rural
@@ -120,6 +128,8 @@ Whatever reshaped American fertility did not simply spread from city to countrys
 ::: spacer 20px
 
 ## History rhymes
+
+::: spacer 5px
 
 So what can we learn from this, and how does it rhyme with today? None of what follows is a forecast. It is a list of what looks familiar, then a list of what does not.
 
